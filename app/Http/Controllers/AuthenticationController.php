@@ -53,6 +53,70 @@ class AuthenticationController extends Controller
         ]);
 
     }
+
+    public function logout(Request $request){
+
+        auth()->user()->tokens()->delete();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'logout successfully!'
+        ]);
+
+    }
+
+    public function update(Request $request, $id){
+        $user = User::find($id);
+
+        if(!$user){
+            return response()->json([
+                'status' => 'error',
+                'message' => 'user not found'
+            ]);
+        }
+
+        $fields = $request->validate([
+             'first_name' => 'sometimes|string',
+            'last_name' => 'sometimes|string',
+            'username' => 'sometimes|string|unique:users,username',
+            'gender' => 'sometimes|in:male,female',
+            'email' => 'sometimes|unique:users,email',
+            'role' => 'sometimes|in:admin,editor,viewer',
+            'password' => 'sometimes|min:3|max:20'
+        ]);
+
+        if(isset($fields['password'])){
+            $fields['password']  = Hash::make($fields['password']);
+        }
+
+        $user->update($fields);
+        $user->save();
+        
+    
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'user updated successfully!',
+            'updated fields' => array_keys($fields),
+            'user' => $user
+        ]); 
+    }
+
+    public function index(){
+        $users = User::all();
+
+        if(!$users){
+            
+            return response()->json([
+                'message' => 'no user found'
+
+            ]);
+
+        }
+        return response()->json($users);
+
+
+    }
   
 
 

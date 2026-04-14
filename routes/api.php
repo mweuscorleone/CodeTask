@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthenticationController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\OrderController;
 
 
 
@@ -26,3 +27,4 @@ Route::delete('/product/delete/{id}', [ProductController::class, 'delete']);
 Route::get('/index', [ProductController::class, 'index']);
 Route::get('/all/customers', [CustomerController::class, 'index']);
 Route::post('/add/customer', [CustomerController::class, 'addCustomer']);
+Route::get('/orders', [OrderController::class, 'orders']);

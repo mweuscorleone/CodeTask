@@ -20,9 +20,10 @@ class OrderFactory extends Factory
         return [
             'product_id' => \App\Models\Product::pluck('id')->random(),
             'customer_id' => \App\Models\Customer::pluck('id')->random(),
-            'product_quantity' => fake()->numberBetween(1, 40),
+            'quantity' => fake()->numberBetween(1, 100),
+            'amount' => fake()->randomFloat(2, 4000, 500000),
             'order_status' => fake()->randomElement(['pending','processed','cancelled']),
-            'order_date' => fake()->date()
+            'order_date' => fake()->dateTimeBetween('2024-01-01', 'now')
              
         ];
     }

@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Order extends Model
 {
     use HasFactory;
-    protected $fillable = ['product_id', 'customer_id', 'product_quantity', 'order_status','order_date'];
+    protected $fillable = ['product_id', 'customer_id', 'quantity','amount', 'order_status','order_date'];
 
     public function products(){
         return $this->belongsTo(Product::class, 'product_id');

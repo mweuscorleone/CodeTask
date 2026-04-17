@@ -15,7 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('product_id')->constrained('products')->cascadeOnDelete();
             $table->foreignId('customer_id')->constrained('customers')->cascadeOnDelete();
-            $table->integer('product_quantity');
+            $table->integer('quantity');
+            $table->decimal('amount',15, 2);
             $table->enum('order_status', ['pending','processed','cancelled']);
             $table->date('order_date');
             $table->timestamps();

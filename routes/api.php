@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthenticationController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\GetWeatherController;
 
 
 
@@ -28,3 +29,6 @@ Route::get('/index', [ProductController::class, 'index']);
 Route::get('/all/customers', [CustomerController::class, 'index']);
 Route::post('/add/customer', [CustomerController::class, 'addCustomer']);
 Route::get('/orders', [OrderController::class, 'orders']);
+Route::get('/customer/orders', [OrderController::class, 'orderPerCustomer']);
+Route::get('/customer/order/dates', [OrderController::class, 'ordersDate']);
+Route::get('/get/weather/city/name', [GetWeatherController::class, 'getWeather']);
